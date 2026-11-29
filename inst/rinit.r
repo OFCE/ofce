@@ -23,12 +23,12 @@ library(gt)
 library(marquee)
 library(PrettyCols)
 
-systemfonts::add_fonts(system.file("fonts", "OpenSans", "OpenSans-Regular.ttf", package="ofce"))
-systemfonts::add_fonts(list.files(system.file("fonts", "Arimo", package="ofce"), full.names = TRUE))
-systemfonts::add_fonts(list.files(system.file("fonts", "Merriweather", package="ofce"), full.names = TRUE))
+# systemfonts::add_fonts(system.file("fonts", "OpenSans", "OpenSans-Regular.ttf", package="ofce"))
+# systemfonts::add_fonts(list.files(system.file("fonts", "Arimo", package="ofce"), full.names = TRUE))
+# systemfonts::add_fonts(list.files(system.file("fonts", "Merriweather", package="ofce"), full.names = TRUE))
 
 options(
-  OutDec = ",",
+  OutDec = ".",
   ofce.base_size = 12,
   ofce.background_color = "transparent",
   ofce.source_data.src_in = "project",
@@ -46,7 +46,7 @@ showtext::showtext_opts(dpi = 120)
 showtext::showtext_auto()
 
 tooltip_css  <-
-  "font-family:Open Sans;
+  "font-family:Arimo;
   background-color:snow;
   border-radius:5px;
   border-color:gray;

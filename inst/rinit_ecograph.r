@@ -26,16 +26,13 @@ library(readxl)
 scale_font_typst <- ifelse(exists("scale_font_typst"), scale_font_typst,1)  # argument à laisser à 1, sauf si format particulier, modifier dans le qmd directement
 scale_font_html <- ifelse(exists("scale_font_html"), scale_font_html,1)  # argument à laisser à 1, sauf si format particulier, modifier dans le qmd directement
 
-systemfonts::add_fonts(system.file("fonts", "OpenSans", "OpenSans-Regular.ttf", package="ofce"))
-
-
 options(
   # OutDec = ",",
   ofce.base_size = 9 * scale_font_html,
   ofce.background_color = "transparent",
   ofce.source_data.src_in = "project",
   ofce.caption.ofce = FALSE,
-  ofce.marquee = "munch",
+  ofce.marquee = TRUE,
   ofce.caption.srcplus = NULL,
   ofce.caption.wrap = 0,
   sourcoise.init_fn = ofce::init_qmd,
@@ -60,17 +57,12 @@ tooltip_css  <-
   r:20px;"
 
 theme_gow <- theme_ofce(
-  marquee = "munch",
   ## munch (compatible ggiraph) : les elements texte doivent etre des
   ## munch::element_md ou des element_text, jamais des element_marquee.
-  plot.subtitle = munch::element_md(face = "italic", margin = margin(t = 0, 0, b = 7, 0)),
+  plot.subtitle = element_marquee(margin = margin(t = 0, 0, b = 7, 0)),
   ## munch ignore `face` : le gras vient de l'element ofce qui entoure le titre de **.
-  plot.title = ofce:::element_md_bold(lineheight = 0.85, margin = margin(b = 5)),
-  plot.caption = munch::element_md(margin = margin(t = 10, b = 2), size = 6.5, family = "Open Sans"),
-  ## theme_ofce(marquee = "munch") met rel(0.7) sur axis.title ET axis.title.x/y :
-  ## les tailles se multiplient (0,49). On ramene les titres d'axes a 0,7.
-  axis.title.x = munch::element_md(size = rel(1)),
-  axis.title.y = munch::element_md(size = rel(1)),
+  plot.title = element_marquee(lineheight = 0.85, margin = margin(b = 5)),
+  plot.caption = marquee::element_md(margin = margin(t = 10, b = 2)),
   plot.title.position = "plot"
 )
 

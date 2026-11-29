@@ -26,14 +26,12 @@ library(readxl)
 scale_font_typst <- ifelse(exists("scale_font_typst"), scale_font_typst,1)  # argument à laisser à 1, sauf si format particulier, modifier dans le qmd directement
 scale_font_html <- ifelse(exists("scale_font_html"), scale_font_html,1)  # argument à laisser à 1, sauf si format particulier, modifier dans le qmd directement
 
-systemfonts::add_fonts(system.file("fonts", "OpenSans", "OpenSans-Regular.ttf", package="ofce"))
-
 options(
   ofce.base_size = 12 * scale_font_html,
   ofce.background_color = "transparent",
   ofce.source_data.src_in = "project",
   ofce.caption.ofce = FALSE,
-  ofce.marquee = "munch",
+  ofce.marquee = TRUE,
   ofce.caption.srcplus = NULL,
   ofce.caption.wrap = 0,
   sourcoise.init_fn = ofce::init_qmd,
@@ -46,7 +44,7 @@ showtext::showtext_opts(dpi = 120)
 showtext::showtext_auto()
 
 tooltip_css  <-
-  "font-family:Open Sans;
+  "font-family:Arimo;
   background-color:snow;
   border-radius:5px;
   border-color:gray;
@@ -60,7 +58,7 @@ tooltip_css  <-
 ggplot2::set_theme(
   theme_ofce(
     marquee = TRUE,
-    plot.subtitle =element_text(face = "italic", margin = margin(0, 0, 20, 0)),
+    plot.subtitle =element_marquee(margin = margin(0, 0, 20, 0)),
     plot.title = element_marquee(width=0.9 ,lineheight = 0.85,margin = margin(b = 10)),
     plot.caption = element_marquee(width=0.9,margin = margin(t = 10, b = 2))
   )
@@ -116,5 +114,3 @@ if(!knitr::is_html_output()){
     warning = qmd_warning,
     echo = qmd_echo,
     error = TRUE)
-
-}

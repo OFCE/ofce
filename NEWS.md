@@ -1,3 +1,9 @@
+## OFCE 1.3.48
+
+* `licence_auteur()` : correction de `logo_scale`, sans effet avec `{munch}` >= 0.0.5
+(la colonne image des chunks est passée de `img_path` à `img_data`). Ajout de
+tests, et `{munch}` (>= 0.0.5.1) est requis dans `DESCRIPTION`.
+
 ## OFCE 1.3.44 (dev)
 
 * `theme_ofce()`/`theme_ofce_void()` acceptent `marquee = "munch"`, une troisième

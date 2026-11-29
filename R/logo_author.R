@@ -93,7 +93,19 @@ licence_auteur <- function(author = "",
   chunks$font.size <- font_size
   chunks$color <- color
   chunks$font.family <- getOption("ofce.base_family", "Open Sans")
-  img_rows <- which(!is.na(chunks$img_path))
+  # la colonne image s'appelle `img_data` (liste) dans munch >= 0.0.5 et
+  # `img_path` (character) dans les versions antérieures.
+  img_col <- intersect(c("img_data", "img_path"), names(chunks))[1]
+  if (is.na(img_col)) {
+    cli::cli_warn("Colonne image introuvable dans les chunks munch : {.arg logo_scale} est ignoré.")
+    img_rows <- integer(0)
+  } else {
+    img_rows <- which(!vapply(
+      chunks[[img_col]],
+      function(x) is.null(x) || all(is.na(x)),
+      logical(1)
+    ))
+  }
   if (length(img_rows) > 0) {
     logo_row <- img_rows[[length(img_rows)]]
     chunks$height[logo_row] <- font_size / 72 * 2 * logo_scale
