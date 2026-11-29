@@ -21,9 +21,10 @@
 #' @param text_size Numérique. Taille du texte en points (par défaut `2.5`).
 #'   Multipliée par [ggplot2::.pt] pour le rendu dans [munch::element_md()].
 #' @param logo_scale Numérique. Facteur d'échelle du logo (par défaut `1`,
-#'   option `ofce.licence.logo_scale`). Par défaut, la hauteur du logo vaut
-#'   deux fois la taille du texte ; une valeur `< 1` réduit le logo (par
-#'   exemple `0.7`), une valeur `> 1` l'agrandit.
+#'   option `ofce.licence.logo_scale`). Par défaut, la hauteur des images
+#'   (logo et icône Creative Commons) vaut deux fois la taille du texte, avec
+#'   conservation du rapport largeur/hauteur ; une valeur `< 1` les réduit
+#'   (par exemple `0.7`), une valeur `> 1` les agrandit.
 #' @param color Chaîne de caractères. Couleur du texte (par défaut `"grey3"`).
 #' @param tag_position Vecteur numérique de longueur 2. Position (x, y) du tag
 #'   en coordonnées normalisées (par défaut `c(0.98, 0.99)`).
@@ -107,8 +108,13 @@ licence_auteur <- function(author = "",
     ))
   }
   if (length(img_rows) > 0) {
-    logo_row <- img_rows[[length(img_rows)]]
-    chunks$height[logo_row] <- font_size / 72 * 2 * logo_scale
+    # munch fixe width/height d'après la taille de police par défaut ; on
+    # redimensionne chaque image (logo CC et logo auteur) en conservant son
+    # rapport largeur/hauteur d'origine.
+    ratio <- chunks$width[img_rows] / chunks$height[img_rows]
+    new_height <- font_size / 72 * 2 * logo_scale
+    chunks$height[img_rows] <- new_height
+    chunks$width[img_rows] <- new_height * ratio
   }
   para[[1]] <- chunks
 

@@ -38,7 +38,7 @@
     ofce.licence.tag_position = c(0.98, 0.99),
     ofce.licence.year = 2026,
     ofce.licence.text_size = 2.5,
-    ofce.licence.logo_scale = 1)
+    ofce.licence.logo_scale = 0.9)
 
   toset <- !(names(op.ofce) %in% names(op))
   if (any(toset)) options(op.ofce[toset])
