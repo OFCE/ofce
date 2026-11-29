@@ -12,8 +12,8 @@
 thumbnail_transform <- function(plot) {
   if (inherits(plot, "patchwork"))
     return((plot & ggplot2::labs(caption = NULL)) +
-             patchwork::plot_annotation(caption = NULL))
-  plot + ggplot2::labs(caption = NULL)
+             patchwork::plot_annotation(caption = NULL, title = NULL, subtitle = NULL))
+  plot + ggplot2::labs(caption = NULL, title = NULL, subtitle = NULL)
 }
 
 #' Enregistre la vignette d'un ggplot en PNG

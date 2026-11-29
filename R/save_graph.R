@@ -33,7 +33,7 @@ save_object <- function(object, label=NULL,
     return(object)
 
   ratio <- chunk$fig.width/chunk$fig.height
-  document <- document |> str_remove("\\..+")
+  document <- document |> stringr::str_remove("\\..+")
   label <- chunk$label
 
   if(is.null(label)|label=="")
@@ -52,7 +52,7 @@ save_object <- function(object, label=NULL,
   if(is.null(id))
     id <- ""
   else
-    id <- str_c("-",id)
+    id <- stringr::str_c("-",id)
 
   partie <- path |>
     fs::path_rel(root) |>
@@ -70,7 +70,7 @@ save_object <- function(object, label=NULL,
 
   fn <- stringr::str_c(rep, "/", partie, "-", tolower(label), id)
 
-  qs2::qs_save(object = object, file = str_c(fn, ".", ext))
+  qs2::qs_save(object = object, file = stringr::str_c(fn, ".", ext))
 
   return(object)
 }
