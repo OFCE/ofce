@@ -60,7 +60,7 @@ dates <- c(2023, 2024, 2025)
 as.Date(as.character(dates), format  = "%Y")
 ```
 
-    [1] "2023-11-14" "2024-11-14" "2025-11-14"
+    [1] "2023-12-02" "2024-12-02" "2025-12-02"
 
 code
 
@@ -102,7 +102,7 @@ code
 spreads
 ```
 
-    # A tibble: 10.117 × 3
+    # A tibble: 10,117 × 3
        date       pays        taux
        <date>     <chr>      <dbl>
      1 2007-01-02 spreadfra 0.0130
@@ -115,7 +115,7 @@ spreads
      8 2007-01-11 spreadfra 0.0370
      9 2007-01-12 spreadfra 0.0340
     10 2007-01-15 spreadfra 0.0380
-    # ℹ 10.107 more rows
+    # ℹ 10,107 more rows
 
 Les données sont au format long (avec deux modalités pour `pays` et donc
 3 colonnes), les dates sont au format `<date>`, donc tout va presque
@@ -140,7 +140,7 @@ spreads_data <- spreads |>
 spreads
 ```
 
-    # A tibble: 10.117 × 3
+    # A tibble: 10,117 × 3
        date       pays        taux
        <date>     <chr>      <dbl>
      1 2007-01-02 spreadfra 0.0130
@@ -153,7 +153,7 @@ spreads
      8 2007-01-11 spreadfra 0.0370
      9 2007-01-12 spreadfra 0.0340
     10 2007-01-15 spreadfra 0.0380
-    # ℹ 10.107 more rows
+    # ℹ 10,107 more rows
 
 ## La base du graphique
 
@@ -199,22 +199,10 @@ main <- ggplot(spreads_data) +
       scale_y_continuous(
         labels = ~str_c(.x, "%"),
         minor_breaks = scales::breaks_width(0.1))
-```
-
-    Error in `method(update_ggplot, list(ggplot2::theme, ggplot2::ggplot))`:
-    ! Can't merge the `axis.text.x` theme element.
-    Caused by error in `unclass(old)[idx]`:
-    ! object of type 'object' is not subsettable
-
-code
-
-``` r
-
   main |> add_logo()
 ```
 
-    Error:
-    ! object 'main' not found
+![](temporelles_files/figure-html/base-1.svg)
 
 On utilise la palette *summer* de
 [PrettyCols](https://nrennie.rbind.io/PrettyCols/) (affaire de goût). On
@@ -312,8 +300,7 @@ annotations <-  list(
 (main + annotations) |> add_logo()
 ```
 
-    Error:
-    ! object 'main' not found
+![](temporelles_files/figure-html/annote-1.svg)
 
 code
 
@@ -385,8 +372,8 @@ add_logo(main %+% ss) +
   scale_ofce_date(limits = c(as.Date("2008-01-01"), NA))
 ```
 
-    Error:
-    ! object 'main' not found
+    Error in `loadNamespace()`:
+    ! there is no package called 'ggrepel'
 
 Le résultat est intéressant, mais le graphique a cependant un défaut, il
 y a trop de points, ce qui est du à la fréquence quotidienne et donc il
@@ -447,8 +434,7 @@ code
 add_logo(main %+% spreads_m)
 ```
 
-    Error:
-    ! object 'main' not found
+![](temporelles_files/figure-html/logo-1.svg)
 
 L’*insert* est le même graphique, en enlevant les annotations, en
 simplifiant les axes et en zoomant sur les deux derniers mois.
@@ -482,20 +468,10 @@ inset <- main +
                      minor_breaks = scales::breaks_width(0.1),
                      guide = "axis_minor") +
   labs(y = NULL, caption = NULL, color = NULL, fill = NULL)
-```
-
-    Error:
-    ! object 'main' not found
-
-code
-
-``` r
-
 inset
 ```
 
-    Error:
-    ! object 'inset' not found
+![](temporelles_files/figure-html/insert-1.svg)
 
 On l’insère dans le graphique principal en utilisant
 [patchwork](https://patchwork.data-imaginist.com), ce qui donne le
@@ -509,20 +485,10 @@ code
 
 library(patchwork)
 main_m <- add_logo((main + annotations) %+% spreads_m)
-```
-
-    Error:
-    ! object 'main' not found
-
-code
-
-``` r
-
 main_m  + inset_element(inset, 0.75, 0.66, 1, 1)
 ```
 
-    Error:
-    ! object 'main_m' not found
+![](temporelles_files/figure-html/patchwork-1.svg)
 
 > **Tip 1: Une alternative avec {ggmagnify}**
 >
@@ -654,10 +620,8 @@ main_m  + inset_element(inset, 0.75, 0.66, 1, 1)
 >   )
 > ```
 >
->     Error in `method(update_ggplot, list(ggplot2::theme, ggplot2::ggplot))`:
->     ! Can't merge the `axis.text.x` theme element.
->     Caused by error in `unclass(old)[idx]`:
->     ! object of type 'object' is not subsettable
+>     Error in `loadNamespace()`:
+>     ! there is no package called 'ggmagnify'
 >
 > code
 >
@@ -734,16 +698,6 @@ main_i <- ggplot(spreads_m) +
   scale_ofce_date(
     labels = scales::label_date_short(format = c("%Y", "%B")) ) +
   scale_y_continuous(labels = ~ str_c(.x, "%"))
-```
-
-    Error in `method(update_ggplot, list(ggplot2::theme, ggplot2::ggplot))`:
-    ! Can't merge the `axis.text.x` theme element.
-    Caused by error in `unclass(old)[idx]`:
-    ! object of type 'object' is not subsettable
-
-code
-
-``` r
 
 spreads_data <- spreads_data |>
   mutate(
@@ -778,40 +732,11 @@ inset_i <- (main_i %+% spreads_data) +
                      minor_breaks = scales::breaks_width(0.1),
                      guide = "axis_minor") +
   labs(y = NULL, caption = NULL, color = NULL, fill = NULL)
-```
-
-    Error:
-    ! object 'main_i' not found
-
-code
-
-``` r
 
 main_i <- ((main_i + annotations) %+% spreads_m) |> add_logo()
-```
-
-    Error:
-    ! object 'main_i' not found
-
-code
-
-``` r
-
 main_i <- main_i + inset_element(inset_i, 0.75, 0.66, 1, 1)
-```
-
-    Error:
-    ! object 'main_i' not found
-
-code
-
-``` r
-
 girafy(main_i, r = 2.5)
 ```
-
-    Error:
-    ! object 'main_i' not found
 
 La clef pour l’interactivité est d’apporter de l’information à
 l’utilisateur par le texte du *tooltip*. Il est possible d’avoir des

@@ -1,6 +1,63 @@
 # Changelog
 
+## OFCE 1.3.48
+
+- [`licence_auteur()`](https://ofce.github.io/ofce/reference/licence_auteur.md)
+  : correction de `logo_scale`, sans effet avec
+  [munch](https://ardata-fr.github.io/munch/) \>= 0.0.5 (la colonne
+  image des chunks est passée de `img_path` à `img_data`). Ajout de
+  tests, et [munch](https://ardata-fr.github.io/munch/) (\>= 0.0.5.1)
+  est requis dans `DESCRIPTION`.
+
 ## OFCE 1.3.44 (dev)
+
+- [`scale_ofce_date()`](https://ofce.github.io/ofce/reference/scale_ofce_date.md)
+  ne provoque plus d’erreur « Can’t merge the `axis.text.x` theme
+  element » quand le thème OFCE est défini comme thème global
+  (`theme_set(theme_ofce(marquee = TRUE))`, cf. `rinit_gow.r` du
+  webblog) : `ofce_theme_patch()` retombe maintenant sur l’élément
+  équivalent du thème global au lieu d’un
+  [`element_text()`](https://ggplot2.tidyverse.org/reference/element.html)
+  générique, ce qui préserve la classe `element_marquee`/`element_md` de
+  l’élément lors de la fusion des thèmes. Un `element_blank` global
+  n’est pas patché (pas de champ modifiable). Au passage, les appels
+  ggplot2 non qualifiés de
+  [`scale_ofce_date()`](https://ofce.github.io/ofce/reference/scale_ofce_date.md)
+  ([`waiver()`](https://ggplot2.tidyverse.org/reference/waiver.html),
+  [`scale_x_date()`](https://ggplot2.tidyverse.org/reference/scale_date.html),
+  [`expansion()`](https://ggplot2.tidyverse.org/reference/expansion.html),
+  [`guides()`](https://ggplot2.tidyverse.org/reference/guides.html),
+  [`guide_axis()`](https://ggplot2.tidyverse.org/reference/guide_axis.html))
+  sont désormais qualifiés en `ggplot2::`, ils ne dépendent plus de
+  l’attachement de ggplot2.
+
+- Nouveau skill `ofce-graphs` dans `inst/skills/` : guide les assistants
+  IA pour produire des graphiques conformes aux normes OFCE/IFE
+  ([`theme_ofce()`](https://ofce.github.io/ofce/reference/theme_ofce.md),
+  [`ofce_caption()`](https://ofce.github.io/ofce/reference/ofce_caption.md),
+  palettes pays
+  [`scale_color_pays()`](https://ofce.github.io/ofce/reference/scale_color_pays.md),
+  axes de dates
+  [`scale_ofce_date()`](https://ofce.github.io/ofce/reference/scale_ofce_date.md),
+  interactivité ggiraph via
+  [`girafy()`](https://ofce.github.io/ofce/reference/girafy.md)/[`tabsetize()`](https://ofce.github.io/ofce/reference/tabsetize.md),
+  provenance `sourcoise`), avec références et exemples tirés des
+  derniers documents de travail. Installé par
+  [`install_assistant_skills()`](https://ofce.github.io/ofce/reference/install_assistant_skills.md).
+
+- [`install_assistant_skills()`](https://ofce.github.io/ofce/reference/install_assistant_skills.md)
+  accepte deux nouvelles cibles : `to = "claude"` (copie vers
+  `.claude/skills/` du projet) et `to = "claude_user"` (vers
+  `~/.claude/skills/`), pour Claude Code ; le format des skills (Agent
+  Skills) étant commun aux assistants.
+
+- [`install_assistant_skills()`](https://ofce.github.io/ofce/reference/install_assistant_skills.md)
+  installe les skills Posit Assistant embarqués dans le package
+  (`inst/skills/`) vers le dossier utilisateur
+  (`~/.posit/assistant/skills/`, défaut) ou le dossier projet
+  (`.posit/assistant/skills/` avec `to = "project"`), pour que les
+  assistants appliquent automatiquement les conventions maison (scripts
+  de données `source_data()`, etc.).
 
 - [`theme_ofce()`](https://ofce.github.io/ofce/reference/theme_ofce.md)/[`theme_ofce_void()`](https://ofce.github.io/ofce/reference/theme_ofce_void.md)
   acceptent `marquee = "munch"`, une troisième option de rendu riche

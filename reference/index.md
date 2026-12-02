@@ -77,6 +77,9 @@
   en dessous. s'il ne le trouve pas il utilise une version par défaut,
   stockée dans le package et qui est copiée dans le répertoire du projet
 
+- [`install_assistant_skills()`](https://ofce.github.io/ofce/reference/install_assistant_skills.md)
+  : Installe les skills embarqués dans le package
+
 - [`licence_auteur()`](https://ofce.github.io/ofce/reference/licence_auteur.md)
   : Licence avec auteur et logo
 
