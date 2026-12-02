@@ -20,7 +20,9 @@
 #' @export
 #'
 scale_color_pays <- function(format = "iso3",
-                             lang = "fr", name = NULL, aesthetics= c("color", "fill"), ...) {
+                             lang = "fr",
+                             name = NULL,
+                             aesthetics= c("color", "fill"), ...) {
 
   dots <- list(...)
 
@@ -33,7 +35,7 @@ scale_color_pays <- function(format = "iso3",
   dat <- ofce::palette_pays |>
     dplyr::mutate(
       code = countrycode::countrycode(ISO3, "iso3c", format, warn = FALSE),
-      code = ifelse(ISO3%in% c("EUZ","EA", "EU", "EA12", "EA19", "EA20", "EU27_2020", "oth"), ISO3, code)
+      code = ifelse(ISO3%in% c("EUZ","EA", "EU", "EA12", "EA19", "EA20", "EA21", "EU27_2020", "oth"), ISO3, code)
     )
 
   if(lang == "fr"){
