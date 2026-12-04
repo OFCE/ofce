@@ -64,9 +64,10 @@ licence_auteur(
 - logo_scale:
 
   Numérique. Facteur d'échelle du logo (par défaut `1`, option
-  `ofce.licence.logo_scale`). Par défaut, la hauteur du logo vaut deux
-  fois la taille du texte ; une valeur `< 1` réduit le logo (par exemple
-  `0.7`), une valeur `> 1` l'agrandit.
+  `ofce.licence.logo_scale`). Par défaut, la hauteur des images (logo et
+  icône Creative Commons) vaut deux fois la taille du texte, avec
+  conservation du rapport largeur/hauteur ; une valeur `< 1` les réduit
+  (par exemple `0.7`), une valeur `> 1` les agrandit.
 
 - color:
 
