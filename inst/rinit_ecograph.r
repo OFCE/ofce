@@ -32,14 +32,18 @@ options(
   ofce.background_color = "transparent",
   ofce.source_data.src_in = "project",
   ofce.caption.ofce = FALSE,
-  ofce.marquee = TRUE,
+  ofce.marquee = TRUE, # marquee par défaut ; "munch" possible (compatible ggiraph)
+  ofce.base_family = "Arimo",
   ofce.caption.srcplus = NULL,
   ofce.caption.wrap = 0,
   sourcoise.init_fn = ofce::init_qmd,
   sourcoise.grow_cache = Inf,
   ofce.output_extension = "xlsx",
   ofce.savegrah = FALSE,
-  ofce.output_prefix = "ofce-")
+  ofce.output_prefix = "ofce-",
+  ofce.licence.logo_scale = 0.8,
+  ofce.licence.text_size = 2,
+  ofce.licence.tag_position = c(1, 1))
 
 showtext::showtext_opts(dpi = 120)
 showtext::showtext_auto()
@@ -56,15 +60,20 @@ tooltip_css  <-
   box-shadow: 2px 2px 2px gray;
   r:20px;"
 
+## Le moteur de texte (marquee, munch ou texte simple) est choisi par
+## options(ofce.marquee = TRUE / "munch" / FALSE). Pour rester valable quel que
+## soit le moteur, on ne remplace pas les elements construits par theme_ofce()
+## (ce qui changerait leur classe et perdrait style, lineheight 0.9 de la
+## caption, etc.) : on en modifie seulement les champs voulus.
 theme_gow <- theme_ofce(
-  ## munch (compatible ggiraph) : les elements texte doivent etre des
-  ## munch::element_md ou des element_text, jamais des element_marquee.
-  plot.subtitle = element_marquee(margin = margin(t = 0, 0, b = 7, 0)),
-  ## munch ignore `face` : le gras vient de l'element ofce qui entoure le titre de **.
-  plot.title = element_marquee(lineheight = 0.85, margin = margin(b = 5)),
-  plot.caption = marquee::element_md(margin = margin(t = 10, b = 2)),
-  plot.title.position = "plot"
-)
+  plot.title.position = "plot",
+  plot.margin = margin(l = 12, r = 12))
+theme_gow$plot.title$lineheight <- 0.85
+theme_gow$plot.title$margin     <- margin(b = 5)
+theme_gow$plot.subtitle$margin  <- margin(t = 0, r = 0, b = 7, l = 0)
+theme_gow$plot.caption$margin   <- margin(t = 10, b = 2)
+## caption en taille fixe (6,5 pt), mise à l'échelle pour typst
+theme_gow$plot.caption$size     <- 6.5 * if (knitr::is_html_output()) 1 else scale_font_typst
 
 ggplot2::set_theme(theme_gow)
 
@@ -112,17 +121,5 @@ options(ofce.output_prefix = "g_")
 titre <- rmarkdown::metadata$title
 auteur <- rmarkdown::metadata$author[[1]]$name
 
-if(!knitr::is_html_output()){
-  opts_chunk$set(
-    fig.pos="htb",
-    out.extra="",
-    dev="svglite",
-    dev.args = list(bg = "transparent"),
-    out.width="95%",
-    fig.showtext=TRUE,
-    message = qmd_message,
-    warning = qmd_warning,
-    echo = qmd_echo,
-    error = TRUE)
-
-}
+if(!knitr::is_html_output())
+  opts_chunk$set(out.width = "95%")

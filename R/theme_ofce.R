@@ -259,7 +259,7 @@ theme_ofce <- function(base_size = getOption("ofce.base_size"),
       plot.caption = munch::element_md(
         size = ggplot2::rel(0.75),
         hjust = 0,
-        lineheight = 1.25,
+        lineheight = 0.9, # identique au style marquee de plot.caption
         margin = ggplot2::margin(t=9,b=3)),
       strip.text = munch::element_md(
         size = ggplot2::rel(0.75),
@@ -322,7 +322,7 @@ theme_ofce <- function(base_size = getOption("ofce.base_size"),
         size = ggplot2::rel(0.7),
         hjust = 0,
         margin = ggplot2::margin(l = 0, t = 6),
-        lineheight = 1.25),
+        lineheight = 0.9), # identique au style marquee de plot.caption
       strip.text = ggplot2::element_text(
         size = ggplot2::rel(0.85),
         hjust = 0.5,

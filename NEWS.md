@@ -1,3 +1,25 @@
+## OFCE 1.3.49
+
+* `theme_ofce()` : l'interlignage de `plot.caption` est ramené à 0,9 avec
+`marquee = "munch"` et `marquee = FALSE` (il était à 1,25), comme avec
+`marquee = TRUE`. Les légendes ont ainsi le même interlignage quel que soit
+le moteur de texte.
+* `rinit_ecograph.r` : ne remplace plus les éléments texte du thème (ce qui
+changeait leur classe et perdait le style, dont l'interlignage de la
+caption) mais modifie seulement leurs champs (marges, interlignage du
+titre) ; fonctionne donc avec `ofce.marquee = TRUE`, `"munch"` ou `FALSE`.
+Corrige l'appel à `marquee::element_md()`, inexistant, qui faisait échouer
+le script. Suppression du bloc `opts_chunk$set()` dupliqué. Moteur marquee
+par défaut, police Arimo (`ofce.base_family`) et caption en taille fixe
+6,5 pt (multipliée par `scale_font_typst` en sortie typst), comme dans le
+Graph of the Week. Reprend aussi les options `ofce.licence.*` et les
+marges (`plot.margin`) du webblog. Ce fichier sert de référence : les copies
+du webblog et du Graph of the Week en sont des copies conformes.
+* `{munch}` : la correction de `licence_auteur()` (1.3.48) lit indifféremment
+la colonne `img_data` (munch >= 0.0.5) ou `img_path` (versions antérieures) ;
+elle reste donc compatible avec `{munch}` 0.0.4 (version CRAN), d'où
+`munch (>= 0.0.4)` dans `DESCRIPTION`.
+
 ## OFCE 1.3.48
 
 * `licence_auteur()` : correction de `logo_scale`, sans effet avec `{munch}` >= 0.0.5
