@@ -41,8 +41,14 @@ largeur_typst <- function(data, typst_width) {
   if(all(is.na(px))) px <- rep(1, length(px)) else px[is.na(px)] <- mean(px, na.rm = TRUE)
 
   pct <- round(typst_width * px / sum(px), 2)
+  # avec options(OutDec = ","), gt::pct() écrit "33,33%", que typst ne comprend
+  # pas (et le texte d'une formule 33,33 donnerait deux arguments à pct()) :
+  # le point décimal est imposé le temps de construire les largeurs
+  op <- options(OutDec = ".")
+  on.exit(options(op), add = TRUE)
+
   formules <- lapply(seq_along(vars), function(i)
-    stats::as.formula(sprintf("`%s` ~ gt::pct(%s)", vars[i], pct[i])))
+    rlang::new_formula(as.name(vars[i]), rlang::call2("pct", pct[i], .ns = "gt"), env = globalenv()))
 
   rlang::inject(gt::cols_width(data, !!!formules))
 }

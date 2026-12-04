@@ -40,9 +40,10 @@ Commons (\code{cc_icon_down.png}) avant le nom de l'auteur.}
 Multipliée par \link[ggplot2:.pt]{ggplot2::.pt} pour le rendu dans \code{\link[munch:element_md]{munch::element_md()}}.}
 
 \item{logo_scale}{Numérique. Facteur d'échelle du logo (par défaut \code{1},
-option \code{ofce.licence.logo_scale}). Par défaut, la hauteur du logo vaut
-deux fois la taille du texte ; une valeur \verb{< 1} réduit le logo (par
-exemple \code{0.7}), une valeur \verb{> 1} l'agrandit.}
+option \code{ofce.licence.logo_scale}). Par défaut, la hauteur des images
+(logo et icône Creative Commons) vaut deux fois la taille du texte, avec
+conservation du rapport largeur/hauteur ; une valeur \verb{< 1} les réduit
+(par exemple \code{0.7}), une valeur \verb{> 1} les agrandit.}
 
 \item{color}{Chaîne de caractères. Couleur du texte (par défaut \code{"grey3"}).}
 
