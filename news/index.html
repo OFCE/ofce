@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">ofce</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.48</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.3.49</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -56,6 +56,15 @@
 
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.3.49" id="ofce-1349">OFCE 1.3.49<a class="anchor" aria-label="anchor" href="#ofce-1349"></a></h2>
+<ul><li>
+<code><a href="../reference/theme_ofce.html">theme_ofce()</a></code> : l’interlignage de <code>plot.caption</code> est ramené à 0,9 avec <code>marquee = "munch"</code> et <code>marquee = FALSE</code> (il était à 1,25), comme avec <code>marquee = TRUE</code>. Les légendes ont ainsi le même interlignage quel que soit le moteur de texte.</li>
+<li>
+<code>rinit_ecograph.r</code> : ne remplace plus les éléments texte du thème (ce qui changeait leur classe et perdait le style, dont l’interlignage de la caption) mais modifie seulement leurs champs (marges, interlignage du titre) ; fonctionne donc avec <code>ofce.marquee = TRUE</code>, <code>"munch"</code> ou <code>FALSE</code>. Corrige l’appel à <code>marquee::element_md()</code>, inexistant, qui faisait échouer le script. Suppression du bloc <code>opts_chunk$set()</code> dupliqué. Moteur marquee par défaut, police Arimo (<code>ofce.base_family</code>) et caption en taille fixe 6,5 pt (multipliée par <code>scale_font_typst</code> en sortie typst), comme dans le Graph of the Week. Reprend aussi les options <code>ofce.licence.*</code> et les marges (<code>plot.margin</code>) du webblog. Ce fichier sert de référence : les copies du webblog et du Graph of the Week en sont des copies conformes.</li>
+<li>
+<a href="https://ardata-fr.github.io/munch/" class="external-link">munch</a> : la correction de <code><a href="../reference/licence_auteur.html">licence_auteur()</a></code> (1.3.48) lit indifféremment la colonne <code>img_data</code> (munch &gt;= 0.0.5) ou <code>img_path</code> (versions antérieures) ; elle reste donc compatible avec <a href="https://ardata-fr.github.io/munch/" class="external-link">munch</a> 0.0.4 (version CRAN), d’où <code>munch (&gt;= 0.0.4)</code> dans <code>DESCRIPTION</code>.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.3.48" id="ofce-1348">OFCE 1.3.48<a class="anchor" aria-label="anchor" href="#ofce-1348"></a></h2>
 <ul><li>
