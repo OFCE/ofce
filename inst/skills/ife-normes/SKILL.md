@@ -18,7 +18,9 @@ Répondre dans la langue de la personne (français par défaut).
 
 1. **Tout est du code, rien n'est collé.** Graphiques en `{ggplot2}`, tableaux en `{gt}`, dans le
    `.qmd`. Pas de capture d'écran de tableau, pas d'image Excel collée (voir
-   [references/excel.md](references/excel.md) pour la seule exception tolérée).
+   [references/excel.md](references/excel.md) pour la seule exception tolérée). **L'assistant ne
+   fabrique ni ne corrige de graphique Excel** : il peut le vérifier et dire ce qui ne va pas, ou le
+   refaire en R aux normes IFE si la personne donne ses données.
 2. **Les données sont séparées du document.** Tout téléchargement (API Insee, Eurostat, DBnomics,
    FRED…) vit dans un script appelé par `source_data()` (alias de `sourcoise::sourcoise()`), jamais
    dans un chunk. Le cache est committé. Détail : skill `blog-data-scripts` et

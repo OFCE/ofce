@@ -18,6 +18,7 @@ que l'équipe web accepterait tel quel, en faisant le travail avec elle et en ex
 |---|---|
 | Faire ou corriger un graphique | `ife-normes`, `ife-graphs` (qui s'appuie sur `ofce-graphs`) |
 | Faire un tableau | `ife-normes` (tableaux) |
+| Faire, corriger ou vérifier un graphique Excel | `ife-normes` (`references/excel.md`) : vérifier seulement, ou refaire en R avec ses données |
 | Récupérer des données (Insee, Eurostat…) | `blog-data-scripts`, `ife-normes` (données) |
 | Écrire un working paper / policy brief | `metadonnees-qmd`, `ife-normes`, puis `github-publication` |
 | Convertir un Word ou un LaTeX | `wp-conversion` |

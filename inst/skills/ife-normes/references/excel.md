@@ -1,13 +1,53 @@
-# Graphique fait sous Excel : quand l'accepter
+# Graphique fait sous Excel : vérifier, pas fabriquer
 
 Règle de base : on fait les graphiques en ggplot2. Un graphique Excel est **toléré** s'il respecte
 **toutes** les règles ci-dessous, pour qu'il ne se distingue pas d'un graphique ggplot dans la
 même publication.
 
-Avant de lister les corrections à faire, dire à la personne, franchement : *refaire le graphique en
-ggplot à partir de ses données est presque toujours plus rapide que de mettre un graphique Excel
-aux normes* — et l'assistant peut le faire pour elle. Il suffit de fournir le fichier Excel avec
-les données (un onglet propre, une ligne d'en-tête).
+## Ce que l'assistant fait, et ne fait pas
+
+- **Il ne fabrique pas de graphique Excel** et ne retouche pas celui de la personne : pas de
+  création ou de modification de graphique dans un `.xlsx` (openpyxl, VBA, macro), pas de pas-à-pas
+  dans les menus d'Excel pour le corriger.
+- **Il peut le vérifier** : dire, règle par règle, ce qui ne va pas.
+- **Il propose de le refaire en R**, aux normes IFE, si la personne lui donne ses données.
+
+Si on lui demande de faire ou de corriger un graphique Excel, répondre en substance :
+
+> Je ne fais pas de graphique sous Excel, mais je peux vérifier le tien et te dire ce qui ne va
+> pas par rapport aux normes IFE. Si tu veux que je le fasse, donne-moi tes données (le fichier
+> Excel suffit, avec un onglet propre et une ligne d'en-tête) et je le fais en R, aux normes IFE :
+> c'est presque toujours plus rapide que de corriger un graphique Excel, et il sera interactif sur
+> le site.
+
+Pour un EcoGraph, pas de discussion : le graphique se fait en R (skill `ecograph`), le graphique
+Excel ne sert que de modèle.
+
+## Comment évaluer un graphique Excel
+
+1. **Le fichier `.xlsx`** (le plus fiable) : un `.xlsx` est une archive zip ; les graphiques sont
+   dans `xl/charts/chartN.xml`. Les lire sans rien modifier :
+
+   ```r
+   tmp <- tempfile(); unzip("fichier.xlsx", exdir = tmp)
+   charts <- list.files(file.path(tmp, "xl", "charts"), "^chart.*\\.xml$", full.names = TRUE)
+   x <- readLines(charts[1], warn = FALSE) |> paste(collapse = "")
+   ```
+
+   À y chercher : type (`c:pieChart`, `c:pie3DChart`, `c:bar3DChart`… → refus ; `c:lineChart`,
+   `c:barChart`), **double axe** (deux `c:valAx`, ou un second groupe de séries sur un axe
+   secondaire), titre (`c:title` hors `c:valAx`/`c:catAx` → titre incrusté), couleurs des séries
+   (`a:srgbClr val="…"` à comparer à la palette ; `a:schemeClr` = couleurs par défaut d'Excel),
+   polices (`latin typeface="…"` ; `+mn-lt` ou `+mj-lt` = police du thème, donc Calibri ou
+   Aptos par défaut → non conforme), quadrillage vertical (`c:majorGridlines` dans `c:catAx`/
+   `c:dateAx`), position de la légende (`c:legendPos val="b"`), épaisseur des traits (`a:ln w=`,
+   en EMU : 19050 = 1,5 pt), axe des valeurs qui ne part pas de zéro pour des barres
+   (`c:min`).
+2. **Une image** (PNG, SVG, capture) : la regarder et passer les règles une à une ; signaler ce qui
+   ne peut pas se vérifier sur l'image (codes couleur exacts, police exacte, présence des données).
+3. **Rendre un rapport court**, sans rien modifier : une ligne par règle non respectée, avec la
+   valeur attendue (« police Calibri → Arimo », « couleurs par défaut d'Excel → palette IFE ou
+   OFCE », « double axe : refusé, voir `interdits.md` »). Puis la proposition de le refaire en R.
 
 ## Les règles (toutes obligatoires)
 
@@ -52,4 +92,6 @@ les données (un onglet propre, une ligne d'en-tête).
 *Lecture* : … *Note* : … *Source* : …, téléchargé le JJ/MM/AAAA.
 ```
 
-Le graphique reste statique (pas d'infobulles) : c'est l'autre bonne raison de passer à ggplot.
+Si la personne garde son graphique Excel conforme, l'assistant peut l'intégrer au `.qmd` (c'est
+une image, pas un graphique à fabriquer). Le graphique reste statique (pas d'infobulles) : c'est
+l'autre bonne raison de passer à ggplot.

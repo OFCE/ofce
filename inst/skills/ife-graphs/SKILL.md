@@ -26,17 +26,26 @@ Si `ofce-graphs` n'est pas disponible, les skills ne sont pas à jour :
 3. **Pays** : `scale_color_pays()` dans tous les cas (même pays, même couleur partout).
 4. Une seule famille par document ; une couleur garde le même sens d'un graphique à l'autre.
 
-Les fonctions `ife_*` ne sont pas encore dans `{ofce}` : définir les vecteurs dans le chunk de
-chargement (ou `rinit.r`), après avoir vérifié `exists("ife_cat")`.
+Fonctions de `{ofce}` (≥ 1.3.50), qui marchent comme `ofce_palette()` :
 
 ```r
-ife_cat   <- c("#21606E", "#E39A14", "#B42400", "#44C0C7", "#8D4B9C")   # barres, aires (5 max)
-ife_autres <- "#B4B1B8"                                                  # « Autres »
-ife_lines <- c("#1D7F8C", "#7D0000", "#A26800", "#622B6F", "#5F7F00", "#4C4851")  # courbes
-ife_ref   <- "#29242F"                                                   # série de référence
-ife_seq   <- c("#96DCF8", "#44C0C7", "#1D7F8C", "#21606E", "#29242F")    # faible → fort
-ife_div   <- c("#7D0000", "#B42400", "#FFBBA9", "#E3E2E4", "#96DCF8", "#1D7F8C", "#21606E")  # − / 0 / +
+ife_palette(n)                       # barres, aires : 5 couleurs max, dans l'ordre
+ife_palette(n, autres = TRUE)        # + gris « Autres » en dernier
+ife_palette(n, usage = "courbes")    # courbes et points : 6 couleurs max
+ife_palette_ref()                    # série de référence (trait épais, sans marqueur)
+ife_palette_seq(n)                   # faible → fort (famille = "ambre" en second)
+ife_palette_div(n)                   # − / 0 / + (n impair : gris au centre)
+ife_palette_focus()                  # c(serie, contexte, libelles) : une série mise en avant
+ife_teintes("petrole", 300)          # une des 25 teintes
+ife_linetypes(n); ife_shapes(n)      # facultatif : lecture en noir et blanc
+
+ggplot(data, aes(date, valeur, color = serie)) +
+  geom_line() +
+  scale_color_manual(values = ife_palette(3, usage = "courbes"))
 ```
+
+Si `packageVersion("ofce") < "1.3.50"` : faire mettre `{ofce}` à jour
+(`pak::pak("ofce/ofce")`) plutôt que de recopier des codes couleur.
 
 Choisir la palette selon la question (catégories, évolution, intensité, écart à zéro) et prendre
 les couleurs **dans l'ordre**. Si une série domine visuellement ou si plus de cinq couleurs sont

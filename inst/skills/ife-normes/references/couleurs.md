@@ -4,7 +4,7 @@
 
 - **IFE** (par défaut, **en bêta**) : design system IFE (maquette Figma de Cécile, septembre 2026).
   Les planches graphiques y sont marquées « proposition à valider » : les valeurs ci-dessous
-  peuvent changer, et il n'existe pas encore de fonctions R. Toujours préciser que c'est une
+  peuvent changer. Fonctions `ife_palette*()` dans `{ofce}` ≥ 1.3.50. Toujours préciser que c'est une
   version bêta.
 - **OFCE** (toujours acceptée) : `ofce_palette(n)` (bleu `#185CA1` / rouge `#D40F14` pour
   `n <= 2`, jusqu'à 8 couleurs), `ofce_palette_seq(n = )`, `ofce_palette_div(n = )` (toujours
@@ -22,9 +22,10 @@ quelle que soit la palette du reste du document.
 
 Une seule famille par document, et une couleur garde le même sens d'un graphique à l'autre.
 
-Les fonctions R `ife_cat`, `ife_lines`, `ife_linetype`, `ife_shape` sont prévues dans `{ofce}` mais
-**pas encore disponibles** : en attendant, définir les vecteurs ci-dessous dans le chunk de
-chargement (ou le `rinit.r` du projet). Vérifier avec `exists("ife_cat")` avant de les utiliser.
+Fonctions R : `ife_palette()`, `ife_palette_seq()`, `ife_palette_div()`, `ife_palette_focus()`,
+`ife_palette_autres()`, `ife_palette_ref()`, `ife_teintes()`, `ife_linetypes()`, `ife_shapes()`
+(`{ofce}` ≥ 1.3.50). Ne pas recopier les codes couleur dans le code : appeler les fonctions, pour
+que le document suive si les valeurs bêta changent.
 
 ## Règles d'accessibilité retenues
 
@@ -42,29 +43,31 @@ On choisit la palette selon la question posée par le graphique, puis on prend l
 l'ordre**.
 
 ```r
-## 1. Catégorielle — barres, aires (5 couleurs max ; au-delà, « Autres » en neutre-200)
-ife_cat <- c("#21606E", "#E39A14", "#B42400", "#44C0C7", "#8D4B9C")
-ife_autres <- "#B4B1B8"
+## 1. Catégorielle — barres, aires (5 couleurs max ; au-delà, « Autres »)
+ife_palette(n)                      # "#21606E" "#E39A14" "#B42400" "#44C0C7" "#8D4B9C"
+ife_palette(n, autres = TRUE)       # + "#B4B1B8" en dernier (= ife_palette_autres())
 
 ## 2. Courbes et points — séries temporelles (teintes 300-400 seulement), + référence
-ife_lines <- c("#1D7F8C", "#7D0000", "#A26800", "#622B6F", "#5F7F00", "#4C4851")
-ife_ref   <- "#29242F"                     # série de référence : trait plus épais, sans marqueur
-ife_linetype <- c("solid", "dashed", "dotted", "dotdash", "longdash", "twodash")
-ife_shape    <- c(21, 22, 24, 23, 4, 3)    # 21-25 : fill = couleur, colour = "white"
+ife_palette(n, usage = "courbes")   # "#1D7F8C" "#7D0000" "#A26800" "#622B6F" "#5F7F00" "#4C4851"
+ife_palette_ref()                   # "#29242F" : trait plus épais, sans marqueur
+ife_linetypes(n); ife_shapes(n)     # 21-25 : fill = couleur, colour = "white"
 
 ## 3. Séquentielle — faible → fort (taux, cartes de chaleur)
-ife_seq <- c("#96DCF8", "#44C0C7", "#1D7F8C", "#21606E", "#29242F")
-## 3 bis. Séquentielle ambre — seconde mesure à côté d'une carte pétrole
-ife_seq_ambre <- c("#FDD7A6", "#E39A14", "#A26800", "#663900")
+ife_palette_seq(n)                  # n = 5 : "#96DCF8" "#44C0C7" "#1D7F8C" "#21606E" "#29242F"
+ife_palette_seq(n, famille = "ambre")  # n = 4 : "#FDD7A6" "#E39A14" "#A26800" "#663900"
 
 ## 4. Divergente — rouge OFCE négatif, pétrole CEPII positif, neutre au centre (0)
-ife_div <- c("#7D0000", "#B42400", "#FFBBA9", "#E3E2E4", "#96DCF8", "#1D7F8C", "#21606E")
+ife_palette_div(n)                  # n = 7 : "#7D0000" "#B42400" "#FFBBA9" "#E3E2E4" "#96DCF8" "#1D7F8C" "#21606E"
 
 ## 5. Mise en avant — une série vive (libellé en gras), le reste en gris
-ife_focus <- c(serie = "#7D0000", contexte = "#B4B1B8", libelles = "#757378")
+ife_palette_focus()                 # serie "#7D0000", contexte "#B4B1B8", libelles "#757378"
 ```
 
-- Courbes : `linewidth` ≥ 0,5. Types de trait et marqueurs (`ife_linetype`, `ife_shape`) :
+`ife_palette_seq()` et `ife_palette_div()` renvoient de vraies couleurs du design system tant que
+`n` ne dépasse pas leur nombre (5 / 4 / 7), puis interpolent entre elles.
+
+
+- Courbes : `linewidth` ≥ 0,5. Types de trait et marqueurs (`ife_linetypes()`, `ife_shapes()`) :
   **facultatifs**, utiles si le graphique doit se lire en noir et blanc.
 - Motifs `{ggpattern}` pour barres et aires (`none`, `stripe` 45°, `circle`, `stripe` 0°,
   `crosshatch` 0°, `stripe` −45°) : **facultatifs**, même raison.
