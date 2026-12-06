@@ -2,6 +2,23 @@
 
 ## OFCE 1.3.50
 
+- Nouvelles palettes IFE (design system, en bêta), sur le modèle des
+  palettes OFCE :
+  [`ife_palette()`](https://ofce.github.io/ofce/reference/ife_palette.md)
+  (barres ou courbes, avec gris « Autres » en option),
+  [`ife_palette_seq()`](https://ofce.github.io/ofce/reference/ife_palette_seq.md)
+  (pétrole ou ambre),
+  [`ife_palette_div()`](https://ofce.github.io/ofce/reference/ife_palette_div.md),
+  [`ife_palette_focus()`](https://ofce.github.io/ofce/reference/ife_palette_focus.md),
+  [`ife_palette_autres()`](https://ofce.github.io/ofce/reference/ife_palette_autres.md),
+  [`ife_palette_ref()`](https://ofce.github.io/ofce/reference/ife_palette_autres.md),
+  [`ife_teintes()`](https://ofce.github.io/ofce/reference/ife_teintes.md)
+  (les 25 teintes) et, pour une lecture en noir et blanc,
+  [`ife_linetypes()`](https://ofce.github.io/ofce/reference/ife_linetypes.md)
+  et
+  [`ife_shapes()`](https://ofce.github.io/ofce/reference/ife_linetypes.md).
+  Jusqu’au nombre de couleurs du design system, ce sont ses couleurs
+  exactes ; au-delà, elles sont interpolées.
 - Sept nouveaux skills pour les assistants IA dans `inst/skills/` (en
   français), installés par
   [`install_assistant_skills()`](https://ofce.github.io/ofce/reference/install_assistant_skills.md)

@@ -131,6 +131,30 @@ les chartes graphiques.
 - [`if2si2()`](https://ofce.github.io/ofce/reference/if2si2.md) :
   Transforme une chaîne formatté SI en nombre
 
+- [`ife_linetypes()`](https://ofce.github.io/ofce/reference/ife_linetypes.md)
+  [`ife_shapes()`](https://ofce.github.io/ofce/reference/ife_linetypes.md)
+  : Types de trait et formes de points IFE (facultatif)
+
+- [`ife_palette()`](https://ofce.github.io/ofce/reference/ife_palette.md)
+  : Palette IFE pour séries catégorielles (bêta)
+
+- [`ife_palette_autres()`](https://ofce.github.io/ofce/reference/ife_palette_autres.md)
+  [`ife_palette_ref()`](https://ofce.github.io/ofce/reference/ife_palette_autres.md)
+  : Gris IFE de la catégorie « Autres » et de la série de référence
+  (bêta)
+
+- [`ife_palette_div()`](https://ofce.github.io/ofce/reference/ife_palette_div.md)
+  : Palette IFE divergente, autour de zéro (bêta)
+
+- [`ife_palette_focus()`](https://ofce.github.io/ofce/reference/ife_palette_focus.md)
+  : Couleurs IFE de mise en avant (bêta)
+
+- [`ife_palette_seq()`](https://ofce.github.io/ofce/reference/ife_palette_seq.md)
+  : Palette IFE séquentielle, du faible au fort (bêta)
+
+- [`ife_teintes()`](https://ofce.github.io/ofce/reference/ife_teintes.md)
+  : Les 25 teintes du design system IFE (bêta)
+
 - [`init_qmd()`](https://ofce.github.io/ofce/reference/init_qmd.md) :
   exécute le fichier rinit.R à la racine du projet, ou dans \_utils, ou
   en dessous. s'il ne le trouve pas il utilise une version par défaut,
