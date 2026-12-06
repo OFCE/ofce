@@ -204,6 +204,7 @@ setup_pres <- function(dir = NULL, nom = NULL) {
       replace = stringr::str_c("bibliography: ", nom, "_references.bib")) |>
     writeLines(con = target)
   file.copy(bib, to = refs)
+  set_date_today(target)
   rstudioapi::navigateToFile(
     file = target,
     line = -1L,
@@ -278,6 +279,7 @@ setup_blog <- function(dir = NULL, nom = NULL) {
     writeLines(con = target)
   file.copy(bib, to = refs)
   file.copy(dat, to = dir)
+  set_date_today(target)
   rstudioapi::navigateToFile(
     file = target,
     line = -1L,
@@ -329,6 +331,7 @@ setup_graph <- function(dir = NULL, nom = NULL) {
                           package="ofce")
 
   file.copy(template, to = target)
+  set_date_today(target)
 
   rstudioapi::navigateToFile(
     file = target,
@@ -341,6 +344,23 @@ setup_graph <- function(dir = NULL, nom = NULL) {
   cli::cli_alert_info("qmd initialisé, .gitignore modifié")
   quarto::quarto_preview(target, render="blog-html")
   return(invisible(TRUE))
+}
+
+set_date_today <- function(target, date = Sys.Date()) {
+  # remplace la valeur du champ date: de l'en-tête yaml par la date du jour
+  # (format YYYY-MM-DD), en conservant un éventuel commentaire
+  lines <- readLines(target, warn = FALSE)
+  delims <- which(stringr::str_detect(lines, "^---\\s*$"))
+  if(length(delims) < 2) return(invisible(FALSE))
+  yaml <- seq(delims[1] + 1, delims[2] - 1)
+  i <- yaml[stringr::str_detect(lines[yaml], "^date:")]
+  if(length(i) == 0) return(invisible(FALSE))
+  lines[i[1]] <- stringr::str_replace(
+    lines[i[1]],
+    "^date:\\s*[^#]*?(\\s*#.*)?$",
+    stringr::str_c("date: ", format(date, "%Y-%m-%d"), "\\1"))
+  writeLines(lines, con = target)
+  invisible(TRUE)
 }
 
 check_quarto_ok <- function() {

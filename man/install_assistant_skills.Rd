@@ -5,7 +5,7 @@
 \title{Installe les skills embarqués dans le package}
 \usage{
 install_assistant_skills(
-  to = c("user", "project", "claude", "claude_user"),
+  to = c("user", "project", "claude", "claude_user", "agents", "gemini", "all"),
   overwrite = TRUE,
   dest = NULL
 )
@@ -15,7 +15,12 @@ install_assistant_skills(
 \verb{~/.posit/assistant/skills/}, \code{"project"} vers
 \verb{./.posit/assistant/skills/} du répertoire de travail, \code{"claude"} vers
 \verb{./.claude/skills/} (Claude Code, dossier projet) et \code{"claude_user"}
-vers \verb{~/.claude/skills/} (Claude Code, toutes les sessions).}
+vers \verb{~/.claude/skills/} (Claude Code, toutes les sessions),
+\code{"agents"} vers \verb{~/.agents/skills/} (dossier commun lu par Posit
+Assistant, Mistral Vibe et Codex), \code{"gemini"} vers \verb{~/.gemini/skills/}
+(Antigravity CLI) et \code{"all"} vers \code{"agents"}, \code{"claude_user"} et
+\code{"gemini"} à la fois (pas \code{"user"}, que Posit Assistant lirait en
+double avec \code{"agents"}).}
 
 \item{overwrite}{Remplace un skill déjà installé de même nom (défaut
 \code{TRUE}).}
@@ -32,7 +37,11 @@ l'assistant IA les charge automatiquement. Ils sont actifs dans les
 nouvelles sessions : toutes (dossier utilisateur) ou celles du projet en
 cours (dossier projet). Le format (un dossier \code{SKILL.md} avec frontmatter
 \code{name}/\code{description}) est la spécification Agent Skills, commune à Posit
-Assistant et Claude Code.
+Assistant, Claude Code, Mistral Vibe, Codex et Antigravity.
+}
+\details{
+Pour un chercheur, le plus simple est \code{to = "all"} : les skills sont alors
+lus par tous ces outils, quel que soit celui qu'il utilise.
 }
 \examples{
 \dontrun{
@@ -42,5 +51,8 @@ ofce::install_assistant_skills()
 ofce::install_assistant_skills(to = "project")
 # pour Claude Code, dans le projet :
 ofce::install_assistant_skills(to = "claude")
+# pour tous les assistants (Posit Assistant, Claude Code, Vibe, Codex,
+# Antigravity) :
+ofce::install_assistant_skills(to = "all")
 }
 }

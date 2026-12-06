@@ -1,3 +1,22 @@
+## OFCE 1.3.50
+
+* Sept nouveaux skills pour les assistants IA dans `inst/skills/` (en français),
+installés par `install_assistant_skills()` : `ife-ai` (point d'entrée : orientation
+et vérification de l'environnement), `ife-normes` (normes IFE/OFCE :
+données, ordre de construction des graphiques, couleurs IFE et OFCE, tableaux
+gt, BibTeX, versions anglaises, PDF typst, ce qui est refusé), `ecograph`
+(créer ou mettre aux normes un EcoGraph, y compris depuis Word, Excel, script R
+ou image), `wp-conversion` (Word/LaTeX vers working paper Quarto),
+`metadonnees-qmd` (YAML), `github-publication` (GitHub et circuit de mise en
+ligne) et `ife-check` (contrôle de conformité, avec le script
+`scripts/ife_check.R`).
+* `install_assistant_skills()` : nouvelles cibles `"agents"` (`~/.agents/skills/`,
+lu par Posit Assistant, Mistral Vibe et Codex), `"gemini"` (`~/.gemini/skills/`,
+Antigravity CLI) et `"all"` (agents + Claude Code + Antigravity) ; `dest` accepte
+plusieurs dossiers.
+* Nouveau skill `ife-graphs` : applique `ofce-graphs` en préférant les palettes
+IFE (design system, en bêta) ; palettes OFCE en alternative.
+
 ## OFCE 1.3.49
 
 * `theme_ofce()` : l'interlignage de `plot.caption` est ramené à 0,9 avec

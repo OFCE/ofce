@@ -5,13 +5,21 @@
 #' nouvelles sessions : toutes (dossier utilisateur) ou celles du projet en
 #' cours (dossier projet). Le format (un dossier `SKILL.md` avec frontmatter
 #' `name`/`description`) est la spécification Agent Skills, commune à Posit
-#' Assistant et Claude Code.
+#' Assistant, Claude Code, Mistral Vibe, Codex et Antigravity.
+#'
+#' Pour un chercheur, le plus simple est `to = "all"` : les skills sont alors
+#' lus par tous ces outils, quel que soit celui qu'il utilise.
 #'
 #' @param to Cible de l'installation : `"user"` (défaut) copie vers
 #'   `~/.posit/assistant/skills/`, `"project"` vers
 #'   `./.posit/assistant/skills/` du répertoire de travail, `"claude"` vers
 #'   `./.claude/skills/` (Claude Code, dossier projet) et `"claude_user"`
-#'   vers `~/.claude/skills/` (Claude Code, toutes les sessions).
+#'   vers `~/.claude/skills/` (Claude Code, toutes les sessions),
+#'   `"agents"` vers `~/.agents/skills/` (dossier commun lu par Posit
+#'   Assistant, Mistral Vibe et Codex), `"gemini"` vers `~/.gemini/skills/`
+#'   (Antigravity CLI) et `"all"` vers `"agents"`, `"claude_user"` et
+#'   `"gemini"` à la fois (pas `"user"`, que Posit Assistant lirait en
+#'   double avec `"agents"`).
 #' @param overwrite Remplace un skill déjà installé de même nom (défaut
 #'   `TRUE`).
 #' @param dest Destination explicite (chemin complet). Prioritaire sur `to` ;
@@ -28,9 +36,12 @@
 #' ofce::install_assistant_skills(to = "project")
 #' # pour Claude Code, dans le projet :
 #' ofce::install_assistant_skills(to = "claude")
+#' # pour tous les assistants (Posit Assistant, Claude Code, Vibe, Codex,
+#' # Antigravity) :
+#' ofce::install_assistant_skills(to = "all")
 #' }
 install_assistant_skills <- function(
-  to = c("user", "project", "claude", "claude_user"),
+  to = c("user", "project", "claude", "claude_user", "agents", "gemini", "all"),
   overwrite = TRUE,
   dest = NULL
 ) {
@@ -43,23 +54,35 @@ install_assistant_skills <- function(
     cli::cli_abort("le dossier de skills du package est vide.")
   }
   if (is.null(dest)) {
-    to <- match.arg(to)
-    dest <- switch(
-      to,
-      user = fs::path(fs::path_home(), ".posit", "assistant", "skills"),
-      project = fs::path(".posit", "assistant", "skills"),
-      claude = fs::path(".claude", "skills"),
-      claude_user = fs::path(fs::path_home(), ".claude", "skills")
-    )
+    dest <- skills_dest(match.arg(to))
   }
-  dest <- fs::as_fs_path(dest)
-  fs::dir_create(dest)
-  for (skill in skills) {
-    target <- fs::path(dest, fs::path_file(skill))
-    fs::dir_copy(skill, target, overwrite = overwrite)
+  paths <- character()
+  for (d in dest) {
+    d <- fs::as_fs_path(d)
+    fs::dir_create(d)
+    for (skill in skills) {
+      target <- fs::path(d, fs::path_file(skill))
+      fs::dir_copy(skill, target, overwrite = overwrite)
+      paths <- c(paths, target)
+    }
     cli::cli_alert_success(
-      "skill {.val {fs::path_file(skill)}} installé dans {.path {dest}}"
+      "{length(skills)} skill{?s} install\u00e9{?s} dans {.path {d}} : {.val {fs::path_file(skills)}}"
     )
   }
-  invisible(fs::path(dest, fs::path_file(skills)))
+  invisible(fs::as_fs_path(paths))
+}
+
+# Dossier(s) d'installation pour chaque cible de install_assistant_skills()
+skills_dest <- function(to) {
+  home <- fs::path_home()
+  switch(
+    to,
+    user = fs::path(home, ".posit", "assistant", "skills"),
+    project = fs::path(".posit", "assistant", "skills"),
+    claude = fs::path(".claude", "skills"),
+    claude_user = fs::path(home, ".claude", "skills"),
+    agents = fs::path(home, ".agents", "skills"),
+    gemini = fs::path(home, ".gemini", "skills"),
+    all = fs::as_fs_path(c(skills_dest("agents"), skills_dest("claude_user"), skills_dest("gemini")))
+  )
 }
